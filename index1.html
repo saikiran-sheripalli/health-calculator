@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Precision Health | Vitality</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="loader">
+        <div class="loader-content">
+            <div class="logo-icon">☀️</div>
+            <div class="progress-bar-container">
+                <div id="progress-bar"></div>
+            </div>
+            <div id="progress-text">0%</div>
+        </div>
+    </div>
+
+    <nav class="floating-nav">
+        <div class="nav-brand">VITALITY</div>
+        <ul class="nav-links">
+            <li><a href="#hero">Home</a></li>
+            <li><a href="#calculator">Calculator</a></li>
+            <li><a href="#knowledge">Science</a></li>
+        </ul>
+    </nav>
+
+    <header id="hero" class="hero-section">
+        <div class="hero-bg" id="hero-bg"></div>
+
+        <div class="hero-content">
+            <p class="intro-line">Fuel Your Potential</p>
+            <h1 class="huge-title">OPTIMIZE<br>YOUR LIFE</h1>
+            
+            <p class="mission-text">
+                Aiming to make everyone healthy. Because what you use to fuel your body plays the most major role in today's fast-paced world.
+            </p>
+
+            <div class="theme-links">
+                <span>Macronutrient Optimization</span> • 
+                <span>Science-Based Nutrition</span> • 
+                <span>Metabolic Health Tracking</span>
+            </div>
+        </div>
+
+        <div class="hero-bottom">
+            <div class="indicators">
+                <div class="indicator active"><span class="index">01</span><span class="label">Start</span></div>
+                <div class="indicator"><span class="index">02</span><span class="label">Protein</span></div>
+                <div class="indicator"><span class="index">03</span><span class="label">Fats</span></div>
+                <div class="indicator"><span class="index">04</span><span class="label">Carbs</span></div>
+            </div>
+        </div>
+    </header>
+
+    <section id="calculator" class="section-padding">
+        <div class="section-header">
+            <h2>Your Metabolic Dashboard</h2>
+            <p>Input your parameters below to generate your personalized nutrition profile.</p>
+        </div>
+        
+        <div class="card-grid">
+            <div class="glass-card">
+                <h3>Your Parameters</h3>
+                <form id="healthForm">
+                    
+                    <label class="input-label">Gender</label>
+                    <div class="segment-group" id="gender-segment">
+                        <button type="button" class="segment-btn active" data-value="male">Male</button>
+                        <button type="button" class="segment-btn" data-value="female">Female</button>
+                    </div>
+
+                    <div class="input-row">
+                        <div class="input-wrapper">
+                            <label class="input-label">Age</label>
+                            <input type="number" id="age" placeholder="e.g. 28" required min="10" max="100">
+                        </div>
+                        <div class="input-wrapper">
+                            <label class="input-label">Weight (kg)</label>
+                            <input type="number" id="weight" value="70" required min="30" max="250">
+                        </div>
+                        <div class="input-wrapper">
+                            <label class="input-label">Height (cm)</label>
+                            <input type="number" id="height" value="175" required min="100" max="250">
+                        </div>
+                    </div>
+
+                    <label class="input-label">Primary Goal</label>
+                    <div class="segment-group" id="goal-segment">
+                        <button type="button" class="segment-btn active" data-value="loss">Weight Loss</button>
+                        <button type="button" class="segment-btn" data-value="maintain">Maintain</button>
+                        <button type="button" class="segment-btn" data-value="gain">Weight Gain</button>
+                    </div>
+
+                    <button type="submit" class="submit-btn">Initialize Analysis</button>
+                </form>
+            </div>
+
+            <div class="glass-card results-card" id="results-card">
+                <h3>Your Output</h3>
+                
+                <div class="metric highlight-metric">
+                    <span>Target Calories:</span> 
+                    <div><span id="res-calories" class="counter">0</span> <span class="unit">kcal</span></div>
+                </div>
+                <div class="metric">
+                    <span>Body Status:</span> 
+                    <span id="res-excess" class="status-text">Awaiting Data...</span>
+                </div>
+
+                <div class="metrics-visual">
+                    <div class="macro-group">
+                        <div class="macro-header">
+                            <span>Protein</span>
+                            <div>
+                                <span id="res-protein" class="counter">0</span>g 
+                                <span class="macro-cal-text">(<span id="res-protein-cal" class="counter">0</span> kcal)</span>
+                            </div>
+                        </div>
+                        <div class="progress-track"><div class="progress-fill" id="bar-protein" style="background: linear-gradient(90deg, #FF5A5F, #FF8A8E);"></div></div>
+                        <small class="food-hint">Muscle repair & growth (4 cal/g)</small>
+                    </div>
+
+                    <div class="macro-group">
+                        <div class="macro-header">
+                            <span>Carbs</span>
+                            <div>
+                                <span id="res-carbs" class="counter">0</span>g 
+                                <span class="macro-cal-text">(<span id="res-carbs-cal" class="counter">0</span> kcal)</span>
+                            </div>
+                        </div>
+                        <div class="progress-track"><div class="progress-fill" id="bar-carbs" style="background: linear-gradient(90deg, #FFB800, #FFD15C);"></div></div>
+                        <small class="food-hint">Primary energy source (4 cal/g)</small>
+                    </div>
+
+                    <div class="macro-group">
+                        <div class="macro-header">
+                            <span>Fats</span>
+                            <div>
+                                <span id="res-fat" class="counter">0</span>g 
+                                <span class="macro-cal-text">(<span id="res-fat-cal" class="counter">0</span> kcal)</span>
+                            </div>
+                        </div>
+                        <div class="progress-track"><div class="progress-fill" id="bar-fat" style="background: linear-gradient(90deg, #00D289, #48E5A9);"></div></div>
+                        <small class="food-hint">Hormones & brain health (9 cal/g)</small>
+                    </div>
+                </div>
+                
+                <div class="metric fiber-metric">
+                    <span>Daily Fiber Target:</span> 
+                    <div>
+                        <span id="res-fiber" class="counter">0</span>g
+                        <span class="macro-cal-text" style="font-size: 0.85rem; color: #888; margin-left: 5px;">(Included in Carbs)</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="knowledge" class="section-padding">
+        <div class="section-header">
+            <h2>The Science</h2>
+            <p>Understand the fuel your body needs to thrive.</p>
+        </div>
+
+        <div class="info-cards">
+            <div class="info-card border-protein">
+                <div class="card-number">01</div>
+                <h3>Protein</h3>
+                <p><strong>What is it?</strong> The building block of your muscles, skin, and bones.</p>
+                <p><strong>Why we need it:</strong> To repair your body after exercise and keep you feeling strong and full.</p>
+                <div class="fact-box bg-protein">Fact: 1 gram of Protein = 4 Calories</div>
+            </div>
+
+            <div class="info-card border-fat">
+                <div class="card-number">02</div>
+                <h3>Fats</h3>
+                <p><strong>What is it?</strong> Your body's secondary, long-lasting energy source.</p>
+                <p><strong>Why we need it:</strong> Crucial for brain health, protecting your organs, and absorbing essential vitamins.</p>
+                <div class="fact-box bg-fat">Fact: 1 gram of Fat = 9 Calories</div>
+            </div>
+
+            <div class="info-card border-carb">
+                <div class="card-number">03</div>
+                <h3>Carbs</h3>
+                <p><strong>What is it?</strong> Your body's main and preferred source of quick energy.</p>
+                <p><strong>Why we need it:</strong> To fuel your brain, your workouts, and your daily movements.</p>
+                <div class="fact-box bg-carb">Fact: 1 gram of Carbs = 4 Calories</div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>Designed and Engineered by Saikiran</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
